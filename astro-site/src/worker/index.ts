@@ -1,10 +1,12 @@
 // Production Worker: serves the static site and handles the one dynamic route, POST /api/contact.
-// Submissions are emailed to the owner through the Cloudflare Email Sending binding. Nothing is stored.
+// Each valid submission becomes a task in a ClickUp list (free plan works); ClickUp then notifies the
+// assignee or watchers. The Worker itself stores nothing.
 interface Env {
   ASSETS: Fetcher;
-  EMAIL: { send(m: Record<string, unknown>): Promise<{ messageId: string }> };
-  LEAD_TO: string;
-  LEAD_FROM: string;
+  CLICKUP_TOKEN: string;   // secret: ClickUp personal API token
+  CLICKUP_LIST_ID: string; // var: list that receives enquiries
+  CLICKUP_ASSIGNEE?: string; // optional var: numeric ClickUp user id to assign and notify
+  CLICKUP_API?: string;    // optional var: override base URL (local testing)
 }
 
 const json = (body: unknown, status = 200) =>
@@ -34,21 +36,24 @@ async function handleContact(request: Request, env: Env): Promise<Response> {
   const page = clip(form.get('page'), 200);
   if (!name || !practice || !EMAIL_RE.test(email)) return json({ ok: false, error: 'invalid' }, 422);
 
-  const text = [
-    `New enquiry from medical-rank.com${page ? ` (from ${page})` : ''}`,
-    '', `Name: ${name}`, `Email: ${email}`, `Practice: ${practice}`, `Website: ${website || 'not given'}`,
-    '', message || '(no message)',
+  const description = [
+    `**Name:** ${name}`, `**Email:** ${email}`, `**Practice:** ${practice}`, `**Website:** ${website || 'not given'}`,
+    `**Came from:** ${page || 'unknown'}`, '', message || '(no message)',
   ].join('\n');
   try {
-    await env.EMAIL.send({
-      to: env.LEAD_TO,
-      from: { email: env.LEAD_FROM, name: 'Medical Rank website' },
-      replyTo: { email, name },
-      subject: `Website enquiry: ${practice}`,
-      text,
+    const r = await fetch(`${env.CLICKUP_API ?? 'https://api.clickup.com'}/api/v2/list/${encodeURIComponent(env.CLICKUP_LIST_ID)}/task`, {
+      method: 'POST',
+      headers: { Authorization: env.CLICKUP_TOKEN, 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        name: `Website enquiry: ${practice} (${name})`,
+        markdown_description: description,
+        tags: ['website-enquiry'],
+        ...(env.CLICKUP_ASSIGNEE ? { assignees: [Number(env.CLICKUP_ASSIGNEE)] } : {}),
+      }),
     });
+    if (!r.ok) throw new Error(`clickup ${r.status}`);
   } catch (e) {
-    console.error('email send failed', (e as { code?: string }).code, (e as Error).message);
+    console.error('enquiry delivery failed', (e as Error).message);
     return json({ ok: false, error: 'delivery' }, 502);
   }
   return json({ ok: true });

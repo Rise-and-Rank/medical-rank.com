@@ -1,4 +1,4 @@
-// PRODUCTION Worker: static assets plus POST /api/contact (src/worker/index.ts), which emails enquiries via the EMAIL binding.
+// PRODUCTION Worker: static assets plus POST /api/contact (src/worker/index.ts), which creates a ClickUp task per enquiry.
 // workers.dev and version URLs remain off; www redirects through a zone Redirect Rule.
 {
   "name": "medical-rank",
@@ -10,6 +10,6 @@
   ],
   "main": "src/worker/index.ts",
   "assets": { "directory": "./dist", "binding": "ASSETS", "run_worker_first": ["/api/*"], "not_found_handling": "404-page", "html_handling": "auto-trailing-slash" },
-  "send_email": [{ "name": "EMAIL" }],
-  "vars": { "LEAD_TO": "info@medical-rank.com", "LEAD_FROM": "website@medical-rank.com" }
+  // Secret CLICKUP_TOKEN is set with `wrangler secret put CLICKUP_TOKEN`; never commit it.
+  "vars": { "CLICKUP_LIST_ID": "REPLACE_WITH_LIST_ID" }
 }
