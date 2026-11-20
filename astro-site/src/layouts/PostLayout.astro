@@ -6,5 +6,10 @@ const { title, description, kind = 'article', draft = false, noindex = false, ca
 ---
 <Base title={title} description={description} draft={draft} noindex={noindex} canonical={canonical} bodyClass={kind} jsonLd={jsonLd}>
   <slot name="nav" slot="nav" />
-  <div class="wrap"><article class="post"><slot /></article></div>
+  <div class="wrap">
+    <div class="post-grid">
+      <article class="post"><slot /></article>
+      <slot name="aside" />
+    </div>
+  </div>
 </Base>

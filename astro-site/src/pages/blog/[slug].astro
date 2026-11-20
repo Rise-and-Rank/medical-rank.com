@@ -3,6 +3,7 @@ import { render } from 'astro:content';
 import PostLayout from '../../layouts/PostLayout.astro';
 import Figure from '../../components/Figure.astro';
 import Closing from '../../components/Closing.astro';
+import LeadForm from '../../components/LeadForm.astro';
 import { articles, longDate, ymd } from '../../lib/content';
 import { topicForKeywords } from '../../lib/topics';
 
@@ -30,4 +31,5 @@ const jsonLd = {
   {d.image && <Figure src={d.image} alt={d.imageAlt} ratio="16 / 9" />}
   <Content />
   <Closing topic={topic?.nav} />
+  <LeadForm slot="aside" page={Astro.url.pathname} />
 </PostLayout>

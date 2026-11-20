@@ -1,4 +1,4 @@
-// PRODUCTION Worker (static assets only). The apex custom domain is managed here.
+// PRODUCTION Worker: static assets plus POST /api/contact (src/worker/index.ts), which emails enquiries via the EMAIL binding.
 // workers.dev and version URLs remain off; www redirects through a zone Redirect Rule.
 {
   "name": "medical-rank",
@@ -8,5 +8,8 @@
   "routes": [
     { "pattern": "medical-rank.com", "custom_domain": true, "zone_id": "64b1b5f76fd3a28920b2df26038f0b97" }
   ],
-  "assets": { "directory": "./dist", "not_found_handling": "404-page", "html_handling": "auto-trailing-slash" }
+  "main": "src/worker/index.ts",
+  "assets": { "directory": "./dist", "binding": "ASSETS", "run_worker_first": ["/api/*"], "not_found_handling": "404-page", "html_handling": "auto-trailing-slash" },
+  "send_email": [{ "name": "EMAIL" }],
+  "vars": { "LEAD_TO": "info@medical-rank.com", "LEAD_FROM": "website@medical-rank.com" }
 }

@@ -83,3 +83,19 @@ th{background:var(--soft)}
  .article .post,.article .post h1,.article .post h2,.article .post h3{font-family:Georgia,"Times New Roman",serif}
  .article .post h1,.article .post h2,.article .post h3{font-weight:700}
 }
+
+/* Article sidebar: sticky enquiry form beside the reading column on wide screens, below it on narrow ones. */
+.post-grid{display:block}
+.lead{margin:2rem 0 3rem;padding:1.25rem;background:var(--tint);border:1px solid var(--line);font:400 1rem/1.5 var(--sans)}
+.lead h2{font:600 1.35rem/1.2 var(--sans);margin:0 0 .5rem}
+.lead-intro{margin:0 0 1rem;color:var(--muted);font-size:.9375rem}
+.lead .form{gap:.85rem}
+.lead .form input,.lead .form textarea{padding:.6rem .7rem}
+.lead .form textarea{min-height:5rem}
+.lead .btn{width:100%}
+.lead-note{margin:0;color:var(--muted);font-size:.875rem}
+@media (min-width:68rem){
+ .post-grid{display:grid;grid-template-columns:minmax(0,46rem) 21rem;gap:clamp(2rem,4vw,4rem);align-items:start}
+ .lead{position:sticky;top:6rem;margin:clamp(1.8rem,4vw,3.2rem) 0 2rem;max-height:calc(100vh - 7.5rem);overflow-y:auto}
+}
+@media print{.lead{display:none}}
