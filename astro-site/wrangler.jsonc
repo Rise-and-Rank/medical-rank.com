@@ -11,5 +11,5 @@
   "main": "src/worker/index.ts",
   "assets": { "directory": "./dist", "binding": "ASSETS", "run_worker_first": ["/api/*"], "not_found_handling": "404-page", "html_handling": "auto-trailing-slash" },
   // Secret CLICKUP_TOKEN is set with `wrangler secret put CLICKUP_TOKEN`; never commit it.
-  "vars": { "CLICKUP_LIST_ID": "REPLACE_WITH_LIST_ID" }
+  "vars": { "CLICKUP_LIST_ID": "1600450000004854" }
 }
