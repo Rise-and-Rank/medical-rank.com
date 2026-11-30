@@ -1,11 +1,10 @@
 ---
 import Base from '../../layouts/Base.astro';
 import ItemList from '../../components/ItemList.astro';
-import { allItems } from '../../lib/content';
+import { featuredItems } from '../../lib/content';
 import { topics } from '../../lib/topics';
 
-const items = (await allItems()).filter((item) => item.live);
-const featured = items.slice(0, 3);
+const featured = await featuredItems(3);
 ---
 <Base title="Marketing Resources for Medical Practice Owners | Medical Rank" description="Practical guides, articles and worksheets on local SEO, Google Ads and marketing measurement for US medical practice owners and decision makers.">
   <div class="wrap">
