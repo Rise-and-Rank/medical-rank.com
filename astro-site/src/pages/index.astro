@@ -1,10 +1,10 @@
 ---
 import Base from '../layouts/Base.astro';
 import ItemList from '../components/ItemList.astro';
-import { allItems } from '../lib/content';
+import { featuredItems } from '../lib/content';
 
 // Resources support the agency offer. Published content never changes the homepage's main message.
-const resources = (await allItems()).filter((item) => item.live).slice(0, 2);
+const resources = await featuredItems(2);
 const jsonLd = {
   '@context': 'https://schema.org',
   '@type': 'Organization',

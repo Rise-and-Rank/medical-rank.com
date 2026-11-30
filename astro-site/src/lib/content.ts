@@ -51,6 +51,13 @@ export async function allItems(): Promise<Item[]> {
   return [...g, ...a].sort((x, y) => (y.date?.getTime() ?? 0) - (x.date?.getTime() ?? 0));
 }
 
+// Live items with the hand-built guides first, then the newest articles: keeps guides on the
+// homepage and resource hub as engine articles pile up.
+export async function featuredItems(n: number) {
+  const live = (await allItems()).filter((i) => i.live);
+  return [...live.filter((i) => i.kind === 'guide'), ...live.filter((i) => i.kind !== 'guide')].slice(0, n);
+}
+
 export async function itemsForTopic(slug: string) {
   return (await allItems()).filter((i) => i.topic?.slug === slug);
 }
