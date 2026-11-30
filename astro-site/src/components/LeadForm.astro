@@ -1,0 +1,37 @@
+---
+// Sticky enquiry form beside articles. Renders only when the contact endpoint is configured,
+// so a site built without the Worker never shows a form that cannot submit.
+const endpoint = import.meta.env.PUBLIC_CONTACT_ENDPOINT;
+const { page = '' } = Astro.props;
+---
+{endpoint && (
+  <aside class="lead" aria-labelledby="lead-h">
+    <h2 id="lead-h">Talk about your practice</h2>
+    <p class="lead-intro">Local SEO and Google Ads for US medical practices. Tell us who you are and we will reply to set up a short conversation.</p>
+    <form class="form" method="post" action={endpoint} data-lead>
+      <label>Your name<input name="name" autocomplete="name" required maxlength="120" /></label>
+      <label>Email<input name="email" type="email" autocomplete="email" required maxlength="200" /></label>
+      <label>Practice name<input name="practice" autocomplete="organization" required maxlength="200" /></label>
+      <label>Website <span class="hint">Optional</span><input name="website" type="url" inputmode="url" placeholder="https://" maxlength="300" /></label>
+      <label>What would you like help with? <span class="hint">Optional. No patient information, please.</span><textarea name="message" maxlength="2000" rows="3"></textarea></label>
+      <label class="hp" aria-hidden="true">Leave this empty<input name="company_fax" tabindex="-1" autocomplete="off" /></label>
+      <input type="hidden" name="page" value={page} />
+      <button class="btn" type="submit">Send</button>
+      <p role="status" aria-live="polite"></p>
+      <p class="lead-note">We use this only to reply. See our <a href="/privacy/">privacy page</a>.</p>
+    </form>
+    <script is:inline>
+      (function () {
+        var f = document.querySelector('[data-lead]'); if (!f) return;
+        var s = f.querySelector('[role=status]'), b = f.querySelector('button');
+        f.addEventListener('submit', function (e) {
+          e.preventDefault(); b.disabled = true; s.dataset.state = ''; s.textContent = 'Sending…';
+          fetch(f.action, { method: 'POST', body: new FormData(f), headers: { Accept: 'application/json' } })
+            .then(function (r) { if (!r.ok) throw new Error(); f.reset(); s.dataset.state = 'ok'; s.textContent = 'Thank you. We will reply by email.'; })
+            .catch(function () { s.dataset.state = 'error'; s.textContent = 'Not sent. Please try again or email info@medical-rank.com.'; })
+            .finally(function () { b.disabled = false; });
+        });
+      })();
+    </script>
+  </aside>
+)}

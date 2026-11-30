@@ -8,6 +8,8 @@ import { authors } from '../../lib/authors';
 import Figure from '../../components/Figure.astro';
 import Closing from '../../components/Closing.astro';
 import { topicBySlug } from '../../lib/topics';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import { breadcrumbList, graph } from '../../lib/schema';
 
 // Publishing is opt-in: only status "published" posts are built, unless SHOW_DRAFTS=1 (dev / preview builds).
 export async function getStaticPaths() {
@@ -24,15 +26,18 @@ const author = authors[d.author];
 if (!author) throw new Error(`Unknown author "${d.author}"`);
 const fmt = (x) => x.toISOString().slice(0, 10);
 const topic = topicBySlug(d.topic);
-const jsonLd = {
-  '@context': 'https://schema.org', '@type': 'Article', headline: d.title, description: d.summary,
+const crumbs = [{ name: 'Home', href: '/' }, { name: 'Guides', href: '/guides/' }, { name: d.title, href: Astro.url.pathname }];
+const article = {
+  '@type': 'Article', headline: d.title, description: d.summary,
   author: { '@type': 'Person', name: author.name },
   publisher: { '@type': 'Organization', name: 'Medical Rank', url: 'https://medical-rank.com/' },
   ...(d.published ? { datePublished: fmt(d.published), dateModified: fmt(d.updated ?? d.published) } : {}),
   mainEntityOfPage: new URL(Astro.url.pathname, Astro.site).href,
 };
+const jsonLd = graph(article, breadcrumbList(crumbs, Astro.site));
 ---
 <PostLayout title={`${d.title} | Medical Rank`} description={d.summary} draft={draft} jsonLd={jsonLd}>
+  <Breadcrumbs crumbs={crumbs} />
   <h1>{d.title}</h1>
   <p class="byline">By {author.name}{d.published && <> · Published <time datetime={fmt(d.published)}>{fmt(d.published)}</time></>} · <a href="/guides/">Guide</a>{topic && <> in <a href={`/${topic.slug}/`}>{topic.nav}</a></>}</p>
   <p class="summary">{d.summary}</p>
