@@ -1,0 +1,11 @@
+---
+// Visible breadcrumb trail above the H1. It mirrors the BreadcrumbList in the page's JSON-LD, minus the last item:
+// the current page is the heading right below, so repeating its title here would only push the article down.
+import type { Crumb } from '../lib/schema';
+const { crumbs } = Astro.props as { crumbs: Crumb[] };
+---
+<nav class="crumbs" aria-label="Breadcrumb">
+  <ol>
+    {crumbs.slice(0, -1).map((c) => <li><a href={c.href}>{c.name}</a></li>)}
+  </ol>
+</nav>
