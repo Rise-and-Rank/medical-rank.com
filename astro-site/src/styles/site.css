@@ -403,7 +403,9 @@ img, svg { max-width: 100%; }
   .internal-page .footer p { color: #d2d9e7; }
   .internal-page :focus-visible { outline-color: #003dbd; outline-offset: 4px; }
   .internal-page .band :focus-visible, .internal-page .footer :focus-visible { outline-color: #fff; }
-  .service-page .pagehead { position: relative; isolation: isolate; margin: 0 calc(-1 * var(--gutter)); padding: clamp(4rem, 7vw, 7rem) var(--gutter); background: #10283a url('/img/home-practice.jpg') center / cover no-repeat; color: white; }
+  .service-page .pagehead { position: relative; isolation: isolate; margin: 0 calc(-1 * var(--gutter)); padding: clamp(4rem, 7vw, 7rem) var(--gutter); background: #10283a center / cover no-repeat; color: white; }
+  .service-local-seo .pagehead { background-image: url('/img/local-seo-hero.jpg'); }
+  .service-google-ads .pagehead { background-image: url('/img/ads-seo-hero.jpg'); }
   .service-page .pagehead::before { content: ''; position: absolute; z-index: -1; inset: 0; background: linear-gradient(90deg, rgba(7,19,31,.94), rgba(7,19,31,.82) 45%, rgba(7,19,31,.25)); }
   .service-page .pagehead h1, .service-page .pagehead .lede, .service-page .pagehead .lede + p { color: white; }
   .service-page .pagehead .lede + p { color: #edf1f5; }
