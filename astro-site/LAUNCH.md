@@ -1,6 +1,6 @@
 # Medical Rank: production release
 
-**Live at https://medical-rank.com/ on Cloudflare Workers, 2026-11-17.** The owner approved the agency homepage and selected the existing Cloudflare cutover plan. [PR #1](https://github.com/charlangas/medical-rank.com/pull/1) contains the Astro site and agency changes; the root legacy archive is excluded from Worker assets.
+**Live at https://medical-rank.com/ on Cloudflare Workers, 2026-11-17.** The owner approved the agency homepage and selected the existing Cloudflare cutover plan. [PR #1](https://github.com/Rise-and-Rank/medical-rank.com/pull/1) contains the Astro site and agency changes; the root legacy archive is excluded from Worker assets.
 
 ## Production
 
