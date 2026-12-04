@@ -37,7 +37,7 @@ const nav = [
     <link rel="apple-touch-icon" href="/img/apple-touch-icon.png" />
     {jsonLd && <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />}
   </head>
-  <body class={bodyClass}>
+  <body class:list={[bodyClass, path !== '/' && 'internal-page', path.startsWith('/services/') && 'service-page']}>
     <a class="skip" href="#main">Skip to content</a>
     {draft && <div class="draft">DRAFT preview. Not published.</div>}
     <header class="masthead">

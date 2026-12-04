@@ -371,3 +371,48 @@ img, svg { max-width: 100%; }
 }
 .agency-home :focus-visible { outline-color: #003dbd; }
 .agency-home .agency-hero :focus-visible, .agency-home #services :focus-visible, .agency-home .agency-contact :focus-visible, .agency-home .footer :focus-visible { outline-color: #fff; }
+
+/* Internal pages share the homepage's color, typography and navigation. */
+@media screen {
+  .internal-page { --brand-blue: #064be8; --brand-orange: #ff8214; --brand-paper: #f6f5ef; background: var(--brand-paper); }
+  .internal-page .masthead { background: var(--brand-paper); }
+  .internal-page .masthead::after { display: none; }
+  .internal-page .masthead .wrap { max-width: 90rem; min-height: 5.5rem; }
+  .internal-page .nameplate { font-family: var(--sans); font-weight: 700; letter-spacing: -.035em; color: #102044; }
+  .internal-page .nameplate::before { content: ''; display: inline-block; width: 1.15rem; height: 1.15rem; margin-right: .55rem; vertical-align: -.07em; background: var(--brand-blue); border-radius: 50%; }
+  .internal-page .masthead nav a { transition: color .2s ease, border-color .2s ease; }
+  .internal-page .masthead .btn, .internal-page .btn:not(.quiet) { background: var(--brand-orange); border-color: var(--brand-orange); color: #19202c; }
+  .internal-page .masthead .btn:hover, .internal-page .btn:not(.quiet):hover { background: #ff9d46; border-color: #ff9d46; color: #19202c; }
+  .internal-page .btn:active { transform: translateY(1px); }
+  .internal-page .pagehead { padding: clamp(3.5rem, 6vw, 6rem) 0 clamp(3rem, 5vw, 5rem); }
+  .internal-page .pagehead h1 { max-width: 56rem; font-size: clamp(2.9rem, 5.4vw, 5.3rem); line-height: 1.04; letter-spacing: -.035em; }
+  .internal-page .pagehead .lede { max-width: 44rem; }
+  .internal-page .pagehead .lede + p { max-width: 37rem; }
+  .internal-page .section { padding: clamp(4rem, 7vw, 6rem) 0; border-color: #cbd3df; }
+  .internal-page .section h2:not(.label) { letter-spacing: -.03em; }
+  .internal-page .cols { gap: clamp(2.5rem, 6vw, 6rem); }
+  .internal-page .index li, .internal-page .plain li, .internal-page .deflist div, .internal-page .steps li { border-color: #cbd3df; }
+  .internal-page .index h2, .internal-page .label { color: #1644b9; }
+  .internal-page .deflist, .internal-page .steps, .internal-page .checks { border-top: 1px solid #9eacc2; }
+  .internal-page .band { background: var(--brand-blue); color: white; border: 0; }
+  .internal-page .band .btn.quiet { background: var(--brand-orange); border-color: var(--brand-orange); color: #19202c; }
+  .internal-page .band .btn.quiet:hover { background: #ff9d46; border-color: #ff9d46; }
+  .internal-page .form input, .internal-page .form textarea { border-color: #8b9bb0; }
+  .internal-page .footer { background: #101e3c; color: #d2d9e7; margin-top: 0; border: 0; padding: 4rem 0; }
+  .internal-page .footer h2, .internal-page .footer a, .internal-page .footer .nameplate { color: #fff; }
+  .internal-page .footer p { color: #d2d9e7; }
+  .internal-page :focus-visible { outline-color: #003dbd; outline-offset: 4px; }
+  .internal-page .band :focus-visible, .internal-page .footer :focus-visible { outline-color: #fff; }
+  .service-page .pagehead { position: relative; isolation: isolate; margin: 0 calc(-1 * var(--gutter)); padding: clamp(4rem, 7vw, 7rem) var(--gutter); background: #10283a url('/img/home-practice.jpg') center / cover no-repeat; color: white; }
+  .service-page .pagehead::before { content: ''; position: absolute; z-index: -1; inset: 0; background: linear-gradient(90deg, rgba(7,19,31,.94), rgba(7,19,31,.82) 45%, rgba(7,19,31,.25)); }
+  .service-page .pagehead h1, .service-page .pagehead .lede, .service-page .pagehead .lede + p { color: white; }
+  .service-page .pagehead .lede + p { color: #edf1f5; }
+  .service-page .pagehead .btn.quiet { background: transparent; border-color: white; color: white; }
+  .service-page .pagehead .btn.quiet:hover { background: white; color: #10283a; }
+  .service-page .pagehead :focus-visible { outline-color: white; }
+  @media (max-width: 52rem) {
+    .internal-page .pagehead h1 { font-size: clamp(2.7rem, 9vw, 4rem); }
+    .service-page .pagehead { background-position: 58% center; }
+    .service-page .pagehead::before { background: rgba(7,19,31,.8); }
+  }
+}
