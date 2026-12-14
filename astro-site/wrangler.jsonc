@@ -1,4 +1,5 @@
-// PRODUCTION Worker: static assets plus POST /api/contact (src/worker/index.ts), which creates a ClickUp task per enquiry.
+// PRODUCTION Worker: static assets plus POST /api/contact (src/worker/index.ts), which creates a ClickUp task per enquiry
+// and, when the RR_NOTIFY_TOKEN secret is set, an R&R Notify alert (`wrangler secret put RR_NOTIFY_TOKEN`).
 // workers.dev and version URLs remain off; www redirects through a zone Redirect Rule.
 {
   "name": "medical-rank",
